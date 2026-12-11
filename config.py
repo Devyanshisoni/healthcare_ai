@@ -1,0 +1,73 @@
+"""Disease configuration: features, labels, and form metadata for each module."""
+
+DISEASES = {
+    "diabetes": {
+        "title": "Diabetes",
+        "file": "data/diabetes.csv",
+        "target": "Outcome",
+        "source": "Pima Indians Diabetes Database",
+        "zero_as_missing": ["Glucose", "BloodPressure", "SkinThickness", "Insulin", "BMI"],
+        "features": [
+            # name, label, min, max, default, step, hint
+            ("Pregnancies", "Number of pregnancies", 0, 20, 1, 1, "Enter 0 if not applicable"),
+            ("Glucose", "Glucose level (mg/dL)", 40, 300, 110, 1, "Plasma glucose concentration"),
+            ("BloodPressure", "Diastolic blood pressure (mmHg)", 30, 140, 72, 1, ""),
+            ("SkinThickness", "Skin fold thickness (mm)", 0, 100, 25, 1, "Triceps skin fold"),
+            ("Insulin", "Insulin level (mu U/ml)", 0, 900, 80, 1, "2-hour serum insulin"),
+            ("BMI", "BMI (kg/m²)", 10, 70, 28.0, 0.1, "Body mass index"),
+            ("DiabetesPedigreeFunction", "Diabetes pedigree function", 0.05, 2.5, 0.4, 0.01, "Family-history score"),
+            ("Age", "Age (years)", 15, 100, 33, 1, ""),
+        ],
+        "categorical": {},
+    },
+    "heart": {
+        "title": "Heart Disease",
+        "file": "data/heart.csv",
+        "target": "target",
+        "source": "UCI Heart Disease Dataset (Cleveland)",
+        "zero_as_missing": [],
+        "features": [
+            ("age", "Age (years)", 20, 100, 54, 1, ""),
+            ("sex", "Gender", None, None, 1, None, ""),
+            ("cp", "Chest pain type", None, None, 0, None, ""),
+            ("trestbps", "Resting blood pressure (mmHg)", 80, 220, 130, 1, ""),
+            ("chol", "Cholesterol (mg/dL)", 100, 600, 240, 1, "Serum cholesterol"),
+            ("fbs", "Fasting blood sugar > 120 mg/dL", None, None, 0, None, ""),
+            ("restecg", "Resting ECG result", None, None, 0, None, ""),
+            ("thalach", "Maximum heart rate achieved", 60, 220, 150, 1, ""),
+            ("exang", "Exercise-induced angina", None, None, 0, None, ""),
+            ("oldpeak", "ST depression (oldpeak)", 0, 7, 1.0, 0.1, "Exercise vs rest"),
+            ("slope", "Slope of peak exercise ST segment", None, None, 1, None, ""),
+        ],
+        "categorical": {
+            "sex": [(1, "Male"), (0, "Female")],
+            "cp": [(0, "Typical angina"), (1, "Atypical angina"), (2, "Non-anginal pain"), (3, "Asymptomatic")],
+            "fbs": [(0, "No"), (1, "Yes")],
+            "restecg": [(0, "Normal"), (1, "ST-T abnormality"), (2, "LV hypertrophy")],
+            "exang": [(0, "No"), (1, "Yes")],
+            "slope": [(0, "Upsloping"), (1, "Flat"), (2, "Downsloping")],
+        },
+    },
+    "liver": {
+        "title": "Liver Disease",
+        "file": "data/liver.csv",
+        "target": "Dataset",
+        "source": "UCI Indian Liver Patient Dataset (ILPD)",
+        "zero_as_missing": [],
+        "features": [
+            ("Age", "Age (years)", 4, 100, 45, 1, ""),
+            ("Gender", "Gender", None, None, 1, None, ""),
+            ("Total_Bilirubin", "Total bilirubin (mg/dL)", 0.1, 80, 1.0, 0.1, ""),
+            ("Direct_Bilirubin", "Direct bilirubin (mg/dL)", 0.1, 30, 0.3, 0.1, ""),
+            ("Alkaline_Phosphotase", "Alkaline phosphatase (IU/L)", 50, 2200, 200, 1, ""),
+            ("Alamine_Aminotransferase", "ALT / SGPT (IU/L)", 5, 2000, 35, 1, "Alanine aminotransferase"),
+            ("Aspartate_Aminotransferase", "AST / SGOT (IU/L)", 5, 5000, 40, 1, "Aspartate aminotransferase"),
+            ("Total_Protiens", "Total proteins (g/dL)", 2, 10, 6.5, 0.1, ""),
+            ("Albumin", "Albumin (g/dL)", 0.5, 6, 3.3, 0.1, ""),
+            ("Albumin_and_Globulin_Ratio", "Albumin/Globulin ratio", 0.2, 3, 1.0, 0.01, ""),
+        ],
+        "categorical": {
+            "Gender": [(1, "Male"), (0, "Female")],
+        },
+    },
+}

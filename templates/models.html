@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Model Comparison{% endblock %}
+{% block content %}
+<h2>Machine Learning Model Comparison</h2>
+<p class="muted">Logistic Regression, Decision Tree, Random Forest and SVM evaluated on a stratified 80/20 split. Healthcare screening values recall and false-negative rate, not just accuracy.</p>
+{% for key, s in summary.items() %}
+<div class="card" style="margin-bottom:20px">
+  <h3>{{ s.title }}</h3>
+  <p class="muted">Dataset: {{ s.source }} · {{ s.n_samples }} records (train {{ s.n_train }} / test {{ s.n_test }}) · positive class {{ (s.positive_rate*100)|round(1) }}%</p>
+  {% if s.synthetic %}<div class="synthetic"><b>Synthetic demo data</b> – these numbers are NOT real-world performance.</div>{% endif %}
+  <table>
+    <tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>False-neg. rate</th></tr>
+    {% for name, r in s.results.items() %}
+    <tr class="{{ 'best' if name == s.best_model }}"><td>{{ name }}{% if name == s.best_model %} ★{% endif %}</td>
+      <td>{{ '%.3f'|format(r.accuracy) }}</td><td>{{ '%.3f'|format(r.precision) }}</td><td>{{ '%.3f'|format(r.recall) }}</td>
+      <td>{{ '%.3f'|format(r.f1) }}</td><td>{{ '%.3f'|format(r.roc_auc) }}</td><td>{{ '%.3f'|format(r.false_negative_rate) }}</td></tr>
+    {% endfor %}
+  </table>
+  <img class="plot" src="{{ url_for('static', filename='plots/' + key + '_eval.png') }}" alt="evaluation plots">
+</div>
+{% endfor %}
+{% endblock %}

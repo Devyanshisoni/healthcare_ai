@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} Prediction{% endblock %}
+{% block content %}
+<h2>{{ cfg.title }} Risk Prediction</h2>
+<p class="muted">Dataset: {{ cfg.source }} · Model used: {{ info.best_model }}</p>
+{% if info.synthetic %}<div class="synthetic"><b>Demo data notice:</b> this module was trained on <b>synthetic</b> demo data (real UCI file not loaded). Predictions are for demonstration only.</div>{% endif %}
+{% if errors %}<div class="errors"><b>Please fix the following:</b><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" class="card">
+  <div class="fields">
+  {% for name, label, lo, hi, default, step, hint in cfg.features %}
+    <div>
+      <label for="{{ name }}">{{ label }}</label>
+      {% if name in cfg.categorical %}
+        <select id="{{ name }}" name="{{ name }}">
+          {% for val, text in cfg.categorical[name] %}
+            {% set cur = values.get(name) if values else default %}
+            <option value="{{ val }}" {% if cur|string in [val|string, val|float|string] %}selected{% endif %}>{{ text }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input id="{{ name }}" name="{{ name }}" type="number" min="{{ lo }}" max="{{ hi }}" step="{{ step }}"
+               value="{{ values.get(name) if values else default }}" required>
+        <div class="hint">{{ hint }} (allowed {{ lo }}–{{ hi }})</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+  <p><button class="btn" type="submit">Predict risk</button></p>
+</form>
+<div class="disclaimer">Educational tool only. Not a substitute for professional medical diagnosis.</div>
+{% endblock %}

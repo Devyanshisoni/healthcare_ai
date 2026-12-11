@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>AI-Based Healthcare Disease Prediction System</h1>
+  <p>Enter basic health parameters and get a preliminary machine-learning risk estimate for diabetes, heart disease and liver disease.</p>
+</div>
+<div class="grid">
+{% for key, d in diseases.items() %}
+  <div class="card">
+    <h3>{{ d.title }}</h3>
+    <p class="muted">{{ d.features|length }} input parameters · Dataset: {{ d.source }}</p>
+    <p class="muted">Best model: <b>{{ summary[key].best_model }}</b></p>
+    <a class="btn" href="{{ url_for('predict', disease=key) }}">Check risk →</a>
+  </div>
+{% endfor %}
+</div>
+<div class="disclaimer"><b>Disclaimer:</b> This system is built for educational and research purposes. It gives a preliminary risk estimate only, cannot replace a qualified doctor, and does not provide a confirmed diagnosis or treatment advice. Please consult a medical professional for any health concern.</div>
+<div class="card"><h3>How it works</h3>
+<p class="muted">User Input → Data Validation → Data Preprocessing → ML Model → Prediction → Result Dashboard</p></div>
+{% endblock %}

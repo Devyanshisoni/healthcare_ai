@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ cfg.title }} Result{% endblock %}
+{% block content %}
+<h2>{{ cfg.title }} – Prediction Result</h2>
+{% if info.synthetic %}<div class="synthetic"><b>Demo data notice:</b> this model was trained on synthetic data. Do not treat this result as meaningful.</div>{% endif %}
+<div class="grid">
+  <div class="card {{ css }}">
+    <div class="muted">Estimated risk probability</div>
+    <p class="big">{{ prob }}%</p>
+    <div class="gauge"><span style="width:{{ prob }}%"></span></div>
+    <span class="pill {{ css }}">{{ level }} risk</span>
+    <p class="muted" style="margin-top:12px">Predicted by <b>{{ info.best_model }}</b>. This is a statistical estimate, not a diagnosis.</p>
+    {% if level != "Low" %}<p><b>Recommendation:</b> consider consulting a qualified medical professional for proper evaluation.</p>
+    {% else %}<p><b>Recommendation:</b> keep up healthy habits and go for routine check-ups.</p>{% endif %}
+  </div>
+  <div class="card">
+    <h3>Most influential factors (model-wide)</h3>
+    {% for name, pct in top %}
+      <div class="bar"><span style="width:190px">{{ name }}</span><i style="width:{{ pct*3 }}px"></i><span class="muted">{{ pct }}%</span></div>
+    {% endfor %}
+    <p class="hint">Shows which inputs matter most to the model in general, not why this specific result occurred.</p>
+  </div>
+</div>
+<div class="card" style="margin-top:18px"><h3>Health awareness</h3><ul>{% for t in tips %}<li>{{ t }}</li>{% endfor %}</ul></div>
+<div class="card" style="margin-top:18px"><h3>Your inputs</h3>
+  <table><tr><th>Parameter</th><th>Value</th></tr>
+  {% for k, v in values.items() %}<tr><td>{{ labels[k] }}</td><td>{{ v }}</td></tr>{% endfor %}</table>
+</div>
+<div class="disclaimer"><b>Disclaimer:</b> This result cannot replace a qualified doctor and is not a confirmed diagnosis.</div>
+<a class="btn alt" href="{{ url_for('predict', disease=key) }}">← New prediction</a>
+{% endblock %}

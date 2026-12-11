@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}AI Healthcare Disease Prediction{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav>
+  <a class="logo" href="{{ url_for('home') }}">🩺 AI Health Predictor</a>
+  <a class="l" href="{{ url_for('predict', disease='diabetes') }}">Diabetes</a>
+  <a class="l" href="{{ url_for('predict', disease='heart') }}">Heart</a>
+  <a class="l" href="{{ url_for('predict', disease='liver') }}">Liver</a>
+  <a class="l" href="{{ url_for('models_page') }}">Model Comparison</a>
+  <a class="l" href="{{ url_for('history') }}">History</a>
+  <a class="l" href="{{ url_for('about') }}">About</a>
+</nav>
+<main>{% block content %}{% endblock %}</main>
+<footer>Jagannath University · B.Tech Project · Devyanshi Soni (0201230031) · Guide: Dr. Ruchi Dave<br>
+For educational and research purposes only. Not a medical diagnosis.</footer>
+</body></html>

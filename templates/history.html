@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Prediction History{% endblock %}
+{% block content %}
+<h2>Prediction History</h2>
+<p class="muted">Stored locally in SQLite. Only time, disease, probability and risk level are saved, no personal inputs.</p>
+<div class="card">
+{% if rows %}
+<table><tr><th>Time</th><th>Disease</th><th>Probability</th><th>Risk</th></tr>
+{% for r in rows %}<tr><td>{{ r.ts }}</td><td>{{ r.disease }}</td><td>{{ (r.probability*100)|round(1) }}%</td><td>{{ r.risk }}</td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('clear_history') }}" style="margin-top:14px"><button class="btn alt">Clear history</button></form>
+{% else %}<p class="muted">No predictions yet.</p>{% endif %}
+</div>
+{% endblock %}

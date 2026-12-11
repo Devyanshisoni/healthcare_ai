@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h2>About the Project</h2>
+<div class="card">
+<p><b>AI-Based Healthcare Disease Prediction System</b> – B.Tech project, Dept. of CSE / AI &amp; ML, Jagannath University (2026–27).</p>
+<p>Submitted by Devyanshi Soni (Roll 31, Enrollment 0201230031). Guide: Dr. Ruchi Dave.</p>
+<h3>Architecture</h3>
+<ol><li>User Interface (Flask + HTML/CSS)</li><li>Data validation &amp; preprocessing (range checks, median imputation, scaling)</li>
+<li>Trained ML models (Scikit-learn, stored with Joblib)</li><li>Prediction processing (risk category)</li><li>Result dashboard</li></ol>
+<h3>Limitations</h3>
+<ul><li>Quality depends on public datasets, which may not represent every population.</li>
+<li>Cannot replace a doctor; not a confirmed diagnosis.</li><li>Only three diseases are supported in this version.</li></ul>
+</div>
+{% endblock %}

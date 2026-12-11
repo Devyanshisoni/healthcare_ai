@@ -1,0 +1,289 @@
+{
+  "diabetes": {
+    "title": "Diabetes",
+    "source": "Pima Indians Diabetes Database",
+    "best_model": "Random Forest",
+    "n_samples": 768,
+    "n_train": 614,
+    "n_test": 154,
+    "positive_rate": 0.3489583333333333,
+    "synthetic": false,
+    "results": {
+      "Logistic Regression": {
+        "accuracy": 0.7337662337662337,
+        "precision": 0.6031746031746031,
+        "recall": 0.7037037037037037,
+        "f1": 0.6495726495726496,
+        "roc_auc": 0.8125925925925926,
+        "false_negative_rate": 0.2962962962962963,
+        "confusion_matrix": [
+          [
+            75,
+            25
+          ],
+          [
+            16,
+            38
+          ]
+        ]
+      },
+      "Decision Tree": {
+        "accuracy": 0.7272727272727273,
+        "precision": 0.6,
+        "recall": 0.6666666666666666,
+        "f1": 0.631578947368421,
+        "roc_auc": 0.8124074074074075,
+        "false_negative_rate": 0.3333333333333333,
+        "confusion_matrix": [
+          [
+            76,
+            24
+          ],
+          [
+            18,
+            36
+          ]
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.7467532467532467,
+        "precision": 0.6229508196721312,
+        "recall": 0.7037037037037037,
+        "f1": 0.6608695652173913,
+        "roc_auc": 0.8240740740740741,
+        "false_negative_rate": 0.2962962962962963,
+        "confusion_matrix": [
+          [
+            77,
+            23
+          ],
+          [
+            16,
+            38
+          ]
+        ]
+      },
+      "SVM": {
+        "accuracy": 0.7272727272727273,
+        "precision": 0.5909090909090909,
+        "recall": 0.7222222222222222,
+        "f1": 0.65,
+        "roc_auc": 0.8138888888888889,
+        "false_negative_rate": 0.2777777777777778,
+        "confusion_matrix": [
+          [
+            73,
+            27
+          ],
+          [
+            15,
+            39
+          ]
+        ]
+      }
+    },
+    "feature_importance": {
+      "Pregnancies": 0.06735766405359872,
+      "Glucose": 0.3002603207265212,
+      "BloodPressure": 0.06776882735756591,
+      "SkinThickness": 0.06112235131595838,
+      "Insulin": 0.09311849409812609,
+      "BMI": 0.17587796387125074,
+      "DiabetesPedigreeFunction": 0.1100782770443192,
+      "Age": 0.12441610153265974
+    }
+  },
+  "heart": {
+    "title": "Heart Disease",
+    "source": "UCI Heart Disease Dataset (Cleveland)",
+    "best_model": "Logistic Regression",
+    "n_samples": 600,
+    "n_train": 480,
+    "n_test": 120,
+    "positive_rate": 0.625,
+    "synthetic": true,
+    "results": {
+      "Logistic Regression": {
+        "accuracy": 0.7,
+        "precision": 0.8095238095238095,
+        "recall": 0.68,
+        "f1": 0.7391304347826086,
+        "roc_auc": 0.8032592592592593,
+        "false_negative_rate": 0.32,
+        "confusion_matrix": [
+          [
+            33,
+            12
+          ],
+          [
+            24,
+            51
+          ]
+        ]
+      },
+      "Decision Tree": {
+        "accuracy": 0.5833333333333334,
+        "precision": 0.8048780487804879,
+        "recall": 0.44,
+        "f1": 0.5689655172413793,
+        "roc_auc": 0.7065185185185185,
+        "false_negative_rate": 0.56,
+        "confusion_matrix": [
+          [
+            37,
+            8
+          ],
+          [
+            42,
+            33
+          ]
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.725,
+        "precision": 0.828125,
+        "recall": 0.7066666666666667,
+        "f1": 0.762589928057554,
+        "roc_auc": 0.7777777777777778,
+        "false_negative_rate": 0.29333333333333333,
+        "confusion_matrix": [
+          [
+            34,
+            11
+          ],
+          [
+            22,
+            53
+          ]
+        ]
+      },
+      "SVM": {
+        "accuracy": 0.6833333333333333,
+        "precision": 0.8490566037735849,
+        "recall": 0.6,
+        "f1": 0.703125,
+        "roc_auc": 0.7798518518518519,
+        "false_negative_rate": 0.4,
+        "confusion_matrix": [
+          [
+            37,
+            8
+          ],
+          [
+            30,
+            45
+          ]
+        ]
+      }
+    },
+    "feature_importance": {
+      "age": 0.06270996150483267,
+      "sex": 0.10333016189390445,
+      "cp": 0.08038888818667304,
+      "trestbps": 0.018126607381137423,
+      "chol": 0.07398723125003333,
+      "fbs": 0.04450111776894638,
+      "restecg": 0.002292011373436501,
+      "thalach": 0.15437142396043801,
+      "exang": 0.1666561299604153,
+      "oldpeak": 0.22735740103133936,
+      "slope": 0.06627906568884355
+    }
+  },
+  "liver": {
+    "title": "Liver Disease",
+    "source": "UCI Indian Liver Patient Dataset (ILPD)",
+    "best_model": "Random Forest",
+    "n_samples": 580,
+    "n_train": 464,
+    "n_test": 116,
+    "positive_rate": 0.7155172413793104,
+    "synthetic": true,
+    "results": {
+      "Logistic Regression": {
+        "accuracy": 0.9137931034482759,
+        "precision": 1.0,
+        "recall": 0.8795180722891566,
+        "f1": 0.9358974358974359,
+        "roc_auc": 0.9806498722161372,
+        "false_negative_rate": 0.12048192771084337,
+        "confusion_matrix": [
+          [
+            33,
+            0
+          ],
+          [
+            10,
+            73
+          ]
+        ]
+      },
+      "Decision Tree": {
+        "accuracy": 0.8706896551724138,
+        "precision": 0.9857142857142858,
+        "recall": 0.8313253012048193,
+        "f1": 0.9019607843137255,
+        "roc_auc": 0.9335523913837165,
+        "false_negative_rate": 0.1686746987951807,
+        "confusion_matrix": [
+          [
+            32,
+            1
+          ],
+          [
+            14,
+            69
+          ]
+        ]
+      },
+      "Random Forest": {
+        "accuracy": 0.9482758620689655,
+        "precision": 0.9873417721518988,
+        "recall": 0.9397590361445783,
+        "f1": 0.9629629629629629,
+        "roc_auc": 0.9846659364731654,
+        "false_negative_rate": 0.060240963855421686,
+        "confusion_matrix": [
+          [
+            32,
+            1
+          ],
+          [
+            5,
+            78
+          ]
+        ]
+      },
+      "SVM": {
+        "accuracy": 0.8879310344827587,
+        "precision": 1.0,
+        "recall": 0.8433734939759037,
+        "f1": 0.9150326797385621,
+        "roc_auc": 0.9737130339539978,
+        "false_negative_rate": 0.1566265060240964,
+        "confusion_matrix": [
+          [
+            33,
+            0
+          ],
+          [
+            13,
+            70
+          ]
+        ]
+      }
+    },
+    "feature_importance": {
+      "Age": 0.010350086390302868,
+      "Gender": 0.0011555503722218588,
+      "Total_Bilirubin": 0.1621539585649998,
+      "Direct_Bilirubin": 0.06628036990783716,
+      "Alkaline_Phosphotase": 0.10374038379742888,
+      "Alamine_Aminotransferase": 0.1226953284055202,
+      "Aspartate_Aminotransferase": 0.2735098981930828,
+      "Total_Protiens": 0.011761760925154125,
+      "Albumin": 0.022691826000248716,
+      "Albumin_and_Globulin_Ratio": 0.2256608374432036
+    }
+  }
+}
